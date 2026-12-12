@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090C0C"><title>PrimeStrength 50+ · Version 20.4</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090C0C"><title>PrimeStrength 50+ · Version 20.4</title><style>
 :root{font-family:system-ui,-apple-system,sans-serif;background:#0b1713;color:#eff8f1}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#1d4939,#0e2621);padding:24px 18px;border-bottom:1px solid #42614e}header>div{max-width:850px;margin:auto}h1{margin:4px 0;font-size:29px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 9px}.tag{font-size:12px;color:#baf08e;letter-spacing:3px;font-weight:800}.muted,small{color:#acc5b6}main{max-width:850px;margin:auto;padding:16px}.nav{display:flex;gap:7px;overflow-x:auto;margin:0 0 16px}.nav button{white-space:nowrap;flex:1}.card{background:#192c25;border:1px solid #3b5d4a;border-radius:15px;padding:17px;margin-bottom:14px}.panel{background:#233d31;border-radius:11px;padding:12px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:flex;flex-direction:column;gap:10px}.stat{background:#254536;padding:13px;border-radius:10px}.stat strong{font-size:25px;color:#c9f69d}button{background:#b8e88c;color:#14251b;border:0;border-radius:10px;padding:11px 14px;font-weight:750;cursor:pointer;font-size:14px}button.secondary{background:#315344;color:#eff8f1}button.danger{background:#683632;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{width:100%;background:#0d231c;border:1px solid #577362;border-radius:9px;color:#fff;padding:10px;font:inherit;min-width:0}label{font-size:12px;color:#c3d8ca;display:block;margin:0 0 5px}.hidden{display:none!important}.exercise{border-top:1px solid #3b5d4a;padding:14px 0}.exercise:first-child{border:0}.pill{font-size:12px;background:#345746;color:#d8f8c1;padding:5px 9px;border-radius:20px}.setline{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 46px;gap:8px;align-items:end;margin:8px 0}.setline input[type=checkbox]{width:25px;height:25px;accent-color:#b8e88c}.setline>span{padding-bottom:10px;color:#b4c7bb}.tiny{font-size:12px}.library-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #385746;padding:10px 0;gap:10px}.library-item:last-child{border:0}.progressbar{height:9px;background:#345246;border-radius:20px;overflow:hidden}.progressbar div{height:100%;background:#b8e88c}.notice{border-left:3px solid #b8e88c;padding:9px 12px;background:#243e31;font-size:13px;margin:10px 0}#toast{position:fixed;bottom:20px;left:5%;right:5%;max-width:500px;margin:auto;background:#c6f29c;color:#102318;border-radius:10px;padding:12px;display:none;text-align:center;z-index:20}canvas{width:100%;height:175px}footer{font-size:12px;color:#b1c9b9;line-height:1.6;padding:12px 0 25px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 details summary{cursor:pointer;font-weight:700;padding:7px 0} .timer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.timer strong{font-size:24px;color:#c9f69d}.mini{font-size:12px;color:#acc5b6} .schedule-day{display:flex;align-items:center;gap:10px;margin:9px 0}.schedule-day select{flex:1}.chartline{margin-top:8px} .setline{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 36px}.setline input[type=checkbox]{width:25px;height:25px}.demo-link{display:inline-block;background:#b8e88c;color:#14251b;text-decoration:none;border-radius:9px;padding:10px 12px;font-weight:750;font-size:13px;margin:6px 0} .timer button{min-height:42px}
 /* V6 mobile-first visual refresh: existing data keys and routines remain unchanged */
@@ -101,7 +101,38 @@ body:has(#train:not(.hidden)) header .tag{font-size:11px;letter-spacing:2px}
 .cal-day.has-recovery{border-color:#65b7d7;background:#20343d}.cal-day.has-recovery .cal-dot{background:#65b7d7}.recovery-choice{display:flex;gap:8px;align-items:center;padding:8px 0}.recovery-choice input{width:22px;height:22px;min-height:22px;accent-color:#65b7d7}.recovery-choice label{font-size:14px;margin:0}.recovery-entry{border-top:1px solid #3b4840;padding:9px 0}
 
 .v204-guide{margin:12px 0}.v204-guide-row{display:flex;align-items:center;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid #39433d}.v204-guide-row input{width:24px;min-height:24px;height:24px;accent-color:#c8ff46}.v204-edit-row{display:grid;grid-template-columns:minmax(0,1fr) 85px 42px;gap:7px;align-items:end;margin:8px 0}.v204-edit-row button{padding:6px;min-height:45px}.v204-add-set{margin-top:9px;width:100%;font-size:13px}
-</style></head><body><header><div><div class="tag">PRIMESTRENGTH 50+ · V20.4</div><h1>Train smart. Stay strong.</h1><div class="muted">Muscle + fat loss · Full gym · 45-minute sessions</div></div></header><main>
+</style>
+<style>
+@media (max-width:600px) {
+  header {
+    padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
+  }
+  main {
+    padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .nav {
+    padding-bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-x: auto;
+  }
+}
+</style>
+
+<style>
+@media (max-width:600px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: #0b1713;
+    z-index: 9999;
+    pointer-events: none;
+  }
+}
+</style>
+</head><body><header><div><div class="tag">PRIMESTRENGTH 50+ · V20.4</div><h1>Train smart. Stay strong.</h1><div class="muted">Muscle + fat loss · Full gym · 45-minute sessions</div></div></header><main>
 <nav class="nav" aria-label="App navigation"><button data-tab="dashboard">Home</button><button data-tab="train">Train</button><button data-tab="cardio" class="secondary">Cardio</button><button data-tab="builder" class="secondary">Build</button><button data-tab="progress" class="secondary">Progress</button><button data-tab="schedule" class="secondary">Plan</button><button data-tab="calendar" class="secondary">Calendar</button><button data-tab="history" class="secondary">History</button><button data-tab="settings" class="secondary">Settings</button></nav>
 <section id="dashboard" class="hidden"><div class="card" id="v20Dashboard"><div class="tag">YOUR PERSONALIZED TRAINING</div><h2 id="v20Greeting">Your next training day</h2><div id="v20DashNext"></div><div class="v20-actions"><button type="button" id="v20DashGo">Open next workout</button><button type="button" class="secondary" id="v20DashRest">Rest today</button><button type="button" class="secondary" id="v20DashSkip">Skip workout</button><button type="button" class="secondary" id="v20DashReset">Restart rotation</button><button type="button" class="secondary" id="v20DashProfile">Edit profile</button></div></div>
 <div class="card" id="v203Recovery"><div class="tag">RECOVERY DAY TRACKER · V20.4</div><h2>Log recovery activities</h2><p class="muted tiny">Record recovery separately from workouts. Activities here never advance your rotation or weekly workout count.</p><div id="v203RecoveryForm"></div><div id="v203RecoveryRecent"></div></div><div class="card"><div class="row"><div><div class="tag">YOUR TRAINING AT A GLANCE</div><h2 style="margin:5px 0 0">Training Dashboard</h2></div><span class="pill">V20.4</span></div><p class="muted tiny" id="d17Date"></p><div class="d17-hero"><div><small>This week's workouts</small><div class="d17-large" id="d17Count">0 / 3</div><div class="muted tiny" id="d17GoalText">Progress toward weekly goal</div></div><div class="d17-ring" id="d17Ring" role="progressbar" aria-label="Weekly workout goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="d17Percent">0%</span></div></div><div class="progressbar" style="margin-top:12px"><div id="d17GoalFill" style="width:0%"></div></div><div class="grid stats" id="d17Stats" style="margin-top:12px"></div></div>
