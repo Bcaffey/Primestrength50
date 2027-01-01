@@ -267,7 +267,15 @@ button,select{overflow-wrap:normal;word-break:normal}
 }
 @media(max-width:360px){#train .clock-card{padding:5px}#train .clock-actions{grid-template-columns:repeat(2,minmax(0,1fr)) 28px}#train .clock-actions button,#train .clock-actions select{font-size:10px!important}}
 </style>
-<style>.v209-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.v209-alert-row label{flex:1;margin:0;color:var(--ps-text)}.v209-alert-row input[type=checkbox]{width:28px;height:28px;flex:0 0 28px;accent-color:var(--ps-accent);margin:8px}#v209Test{margin-top:8px}</style></head><body><header><div><div class="tag">PRIMESTRENGTH 50+ · V20.8.3 · WEB</div><h1>Train smart. Stay strong.</h1><div class="muted">Strength · Cardio · Recovery</div></div></header><main>
+<style>.v209-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.v209-alert-row label{flex:1;margin:0;color:var(--ps-text)}.v209-alert-row input[type=checkbox]{width:28px;height:28px;flex:0 0 28px;accent-color:var(--ps-accent);margin:8px}#v209Test{margin-top:8px}</style><style id="ps-web-sticky-timer-fix">
+/* The desktop navigation is sticky at the top; the timer dock must sit below it.
+   Mobile navigation is fixed at the bottom, so retain the existing mobile top offset. */
+@media (min-width: 601px) {
+  #train .compact-timers {
+    top: calc(var(--ps-web-top-nav-height, 70px) + 8px);
+  }
+}
+</style></head><body><header><div><div class="tag">PRIMESTRENGTH 50+ · V20.8.3 · WEB</div><h1>Train smart. Stay strong.</h1><div class="muted">Strength · Cardio · Recovery</div></div></header><main>
 <nav class="nav" aria-label="App navigation"><button data-tab="dashboard">Home</button><button data-tab="train">Train</button><button data-tab="cardio" class="secondary">Cardio</button><button data-tab="builder" class="secondary">Build</button><button data-tab="progress" class="secondary">Progress</button><button data-tab="schedule" class="secondary">Plan</button><button data-tab="calendar" class="secondary">Calendar</button><button data-tab="history" class="secondary">History</button><button data-tab="settings" class="secondary">Settings</button><button id="v207Help" type="button" class="secondary" aria-haspopup="dialog">Help</button></nav>
 <section id="dashboard" class="hidden"><div class="card" id="v20Dashboard"><div class="tag">YOUR PERSONALIZED TRAINING</div><h2 id="v20Greeting">Your next training day</h2><div id="v20DashNext"></div><div class="v20-actions"><button type="button" id="v20DashGo">Open next workout</button><button type="button" class="secondary" id="v20DashRest">Rest today</button><button type="button" class="secondary" id="v20DashSkip">Skip workout</button><button type="button" class="secondary" id="v20DashReset">Restart rotation</button><button type="button" class="secondary" id="v20DashProfile">Edit profile</button></div></div>
 <div class="card" id="v203Recovery"><div class="tag">RECOVERY DAY TRACKER · V20.4</div><h2>Log recovery activities</h2><p class="muted tiny">Record recovery separately from workouts. Activities here never advance your rotation or weekly workout count.</p><div id="v203RecoveryForm"></div><div id="v203RecoveryRecent"></div></div><div class="card"><div class="row"><div><div class="tag">YOUR TRAINING AT A GLANCE</div><h2 style="margin:5px 0 0">Training Dashboard</h2></div><span class="pill">V20.4</span></div><p class="muted tiny" id="d17Date"></p><div class="d17-hero"><div><small>This week's workouts</small><div class="d17-large" id="d17Count">0 / 3</div><div class="muted tiny" id="d17GoalText">Progress toward weekly goal</div></div><div class="d17-ring" id="d17Ring" role="progressbar" aria-label="Weekly workout goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="d17Percent">0%</span></div></div><div class="progressbar" style="margin-top:12px"><div id="d17GoalFill" style="width:0%"></div></div><div class="grid stats" id="d17Stats" style="margin-top:12px"></div></div>
@@ -1191,4 +1199,20 @@ v20RenderEditor();v20RenderSchedule();v20RenderDashboard();
 show('dashboard');renderTrain();v208Banners();
 if(!v20Profile.onboardingSeen&&!v207State.tourSeen)v207StartTour(true);
 document.documentElement.dataset.appReady='true';
+</script><script id="ps-web-sticky-timer-measure">
+(function () {
+  const nav = document.querySelector('nav.nav');
+  if (!nav) return;
+  function measureTopNav() {
+    const height = Math.ceil(nav.getBoundingClientRect().height);
+    if (height > 0) document.documentElement.style.setProperty('--ps-web-top-nav-height', height + 'px');
+  }
+  measureTopNav();
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(measureTopNav);
+    observer.observe(nav);
+  }
+  window.addEventListener('resize', measureTopNav, {passive: true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureTopNav);
+})();
 </script></body></html>
